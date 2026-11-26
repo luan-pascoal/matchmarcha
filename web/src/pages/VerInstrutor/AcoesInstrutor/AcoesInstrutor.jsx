@@ -27,12 +27,6 @@ export function AcoesInstrutor({ usuario, instrutor, cidades, handleSolicitarAul
         });
     };
 
-    const salvarFavorito = () => {
-        exigeLogin(() => {
-            alert('Favoritos em breve.');
-        });
-    };
-
     const compartilharPerfil = () => {
         exigeLogin(async () => {
             const url = window.location.href;
@@ -78,15 +72,6 @@ export function AcoesInstrutor({ usuario, instrutor, cidades, handleSolicitarAul
                     <button
                         type="button"
                         className="instrutor-booking__action"
-                        onClick={salvarFavorito}
-                        aria-label="Salvar nos favoritos"
-                    >
-                        <span className="instrutor-booking__action-emoji" aria-hidden="true">⭐</span>
-                        <span className="instrutor-booking__action-text">Favoritar</span>
-                    </button>
-                    <button
-                        type="button"
-                        className="instrutor-booking__action"
                         onClick={compartilharPerfil}
                         aria-label="Compartilhar perfil"
                     >
@@ -105,7 +90,7 @@ export function AcoesInstrutor({ usuario, instrutor, cidades, handleSolicitarAul
 
                 {!usuario?.logado && usuario !== undefined && (
                     <p className="instrutor-booking__login-hint">
-                        Entre na sua conta para agendar, enviar mensagem, favoritar ou compartilhar.
+                        Entre na sua conta para agendar, enviar mensagem ou compartilhar.
                     </p>
                 )}
             </div>

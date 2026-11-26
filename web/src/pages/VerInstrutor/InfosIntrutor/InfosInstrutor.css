@@ -36,10 +36,10 @@
   color: var(--text-muted);
 }
 
-/* 4 blocos de estatísticas */
+/* 3 blocos de estatísticas */
 .instrutor-stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
   margin-bottom: var(--space-8);
   list-style: none;
@@ -54,8 +54,10 @@
   min-height: 5.5rem;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   gap: var(--space-1);
+  text-align: center;
 }
 
 .instrutor-stats__value {
@@ -71,7 +73,7 @@
 
 .instrutor-stats__value--badges {
   flex-wrap: wrap;
-  align-items: center;
+  justify-content: center;
 }
 
 .instrutor-stats__emoji {
@@ -85,10 +87,6 @@
   font-size: var(--text-xs);
   color: var(--text-muted);
   line-height: 1.35;
-}
-
-.instrutor-stats__item--categories {
-  justify-content: flex-start;
 }
 
 /* Sobre mim */
@@ -111,6 +109,8 @@
   color: var(--text);
   line-height: 1.6;
   font-family: var(--font-serif);
+  white-space: pre-line; /* mantém as quebras de linha digitadas pelo instrutor */
+  overflow-wrap: anywhere;
 }
 
 /* Veículos */
@@ -159,14 +159,13 @@
   font-size: var(--text-sm);
 }
 
-@media (min-width: 640px) {
-  .instrutor-vehicles__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.instrutor-vehicles__mais {
+  width: 100%;
+  margin-top: var(--space-4);
 }
 
-@media (max-width: 960px) {
-  .instrutor-stats {
+@media (min-width: 640px) {
+  .instrutor-vehicles__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

@@ -212,6 +212,26 @@ class InstrutorController extends UsuarioController
         }
 
         $dados = $resultado[0];
+
+        $usuarioModel = new Usuario();
+        $resultadoUsuario = $usuarioModel->acharUsuario($dados->Usu_email);
+
+        if ($resultadoUsuario === false || empty($resultadoUsuario)) {
+            http_response_code(422);
+            echo json_encode(["Erro" => ["bd" => "Erro interno ao exibir dados do instrutor. Tente novamente."]]);
+            return;
+        }
+
+        $agora = new DateTime('now', new DateTimeZone('America/Sao_Paulo'));
+
+        $aulaModel = new Aula();
+        $resultadoAulas = $aulaModel->contarAulasConcluidas($dados->Ins_id, $agora->format('Y-m-d H:i:s'));
+
+        if ($resultadoAulas === false) {
+            http_response_code(422);
+            echo json_encode(["Erro" => ["bd" => "Erro interno ao exibir dados do instrutor. Tente novamente."]]);
+            return;
+        }
         
         $periodos = [];
 
@@ -243,12 +263,36 @@ class InstrutorController extends UsuarioController
                     "id"   => $dados->Cid_id ?? null,
                     "nome" => $dados->Cid_nome ?? null
                 ],
-                "periodos" => $periodos
+                "periodos" => $periodos,
+                "tempoCadastro" => $this->calcularTempoCadastro($resultadoUsuario[0]->Usu_datacriacao),
+                "aulasDadas" => (int) $resultadoAulas[0]->total
             ]
 
         ]);
 
         return;
+
+    }
+
+    // Transforma a data de cadastro em um texto, ex.: "2 anos", "3 meses" ou "5 dias"
+    private function calcularTempoCadastro($dataCriacao){
+
+        $fuso = new DateTimeZone('America/Sao_Paulo');
+        $diferenca = (new DateTime($dataCriacao, $fuso))->diff(new DateTime('now', $fuso));
+
+        if ($diferenca->y > 0) {
+            return $diferenca->y . ($diferenca->y === 1 ? ' ano' : ' anos');
+        }
+
+        if ($diferenca->m > 0) {
+            return $diferenca->m . ($diferenca->m === 1 ? ' mês' : ' meses');
+        }
+
+        if ($diferenca->d > 0) {
+            return $diferenca->d . ($diferenca->d === 1 ? ' dia' : ' dias');
+        }
+
+        return 'Hoje';
 
     }
 

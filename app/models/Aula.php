@@ -64,6 +64,21 @@ class Aula {
  
     }
  
+    // Conta as aulas concluídas do instrutor, usando a mesma regra de status das outras consultas
+    public function contarAulasConcluidas($instrutorId, $agora){
+ 
+        return DataBase::table('Tb_Aula')->raw("
+        SELECT COUNT(*) AS total
+            FROM Tb_Aula a
+                WHERE a.Au_instrutorid = :instrutorId
+                    AND ({$this->sqlStatus}) = 'CONCLUIDA'
+        ",[
+        "agora" => $agora,
+        "instrutorId" => $instrutorId
+        ]);
+ 
+    }
+ 
     // Procura aulas não canceladas que se sobrepõem ao período [inicio, fim) na data informada.
     // $coluna: 'Au_instrutorid' (agenda do instrutor) ou 'Au_usuarioid' (agenda do aluno).
     // $ignorarAulaId: usado na edição para ignorar a própria aula (0 = não ignora nenhuma).
