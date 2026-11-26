@@ -1,12 +1,26 @@
 /* ─── Veículos — página principal ─────────────────────────────────────────── */
 
-.veiculos-topo {
+.veiculos-page__header {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    margin-bottom: var(--space-8);
     flex-wrap: wrap;
+}
+
+.veiculos-page__title {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--color-gray-700);
+}
+
+.veiculos-page__subtitle {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    font-family: var(--font-serif);
 }
 
 .veiculos-topo__contador {
@@ -35,7 +49,8 @@
 
 .carrossel {
     position: relative;
-    padding: var(--space-4) 0;
+    /* topo + padding do wrapper = --space-6, o mesmo gap do .stack--lg */
+    padding: calc(var(--space-6) - var(--space-2)) 0 var(--space-4);
     width: 100%;
     box-sizing: border-box;
 }
@@ -46,6 +61,7 @@
     justify-content: center;
     align-items: center;
     min-height: 320px;
+    padding-top: var(--space-6);
 }
 
 /* Centraliza o conjunto seta + wrapper + seta na tela */

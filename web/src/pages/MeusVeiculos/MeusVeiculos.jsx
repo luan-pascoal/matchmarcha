@@ -52,33 +52,37 @@ export function MeusVeiculos({ veiculos, recarregarVeiculos, erroVeiculos, dados
                 />
             }
         >
-            {alertaSucesso && (
-                <AlertaSucesso
-                    key={alertaId}
-                    mensagem={alertaSucesso}
-                    onClose={() => setAlertaSucesso(null)}
-                />
-            )}
-            <div className="veiculos-topo">
-                <div>
-                    <h1 className="title">Meus veículos</h1>
-                    <p className="subtitle">Gerencie os veículos disponíveis para suas aulas.</p>
-                </div>
-
-                {/* Contador + botão adicionar — só aparecem quando há veículos */}
-                {veiculos.length > 0 && (
-                    <div className="veiculos-topo__acoes">
-                        <span className="veiculos-topo__contador">
-                            {veiculos.length} {veiculos.length === 1 ? 'veículo' : 'veículos'}
-                        </span>
-                        <button
-                            className="btn btn--primary btn--square veiculos-topo__btn-adicionar"
-                            onClick={() => setPopupAdicionar(true)}
-                        >
-                            + Adicionar veículo
-                        </button>
-                    </div>
+            <div className="stack stack--lg">
+                {alertaSucesso && (
+                    <AlertaSucesso
+                        key={alertaId}
+                        mensagem={alertaSucesso}
+                        onClose={() => setAlertaSucesso(null)}
+                    />
                 )}
+                <div className="veiculos-page-top">
+                    <div className="veiculos-page__header">
+                        <div>
+                            <h1 className="veiculos-page__title">Meus veículos</h1>
+                            <p className="veiculos-page__subtitle">Gerencie os veículos disponíveis para suas aulas.</p>
+                        </div>
+
+                        {/* Contador + botão adicionar — só aparecem quando há veículos */}
+                        {veiculos.length > 0 && (
+                            <div className="veiculos-topo__acoes">
+                                <span className="veiculos-topo__contador">
+                                    {veiculos.length} {veiculos.length === 1 ? 'veículo' : 'veículos'}
+                                </span>
+                                <button
+                                    className="btn btn--primary btn--square veiculos-topo__btn-adicionar"
+                                    onClick={() => setPopupAdicionar(true)}
+                                >
+                                    + Adicionar veículo
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                </div>
             </div>
 
             <PopupAdicionar

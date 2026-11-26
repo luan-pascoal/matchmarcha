@@ -1,38 +1,56 @@
-.editar-perfil-topo {
-    margin-bottom: var(--space-6);
+.editar-perfil-page__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
 }
- 
+
+.editar-perfil-page__title {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--color-gray-700);
+}
+
+.editar-perfil-page__subtitle {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    font-family: var(--font-serif);
+}
+
 .editar-perfil-grid {
     display: grid;
     gap: var(--space-6);
-    margin-bottom: var(--space-6);
 }
- 
+
 .editar-perfil-foto {
     border-radius: 999px;
     border: 2px solid var(--color-primary-light);
     object-fit: cover;
     aspect-ratio: 1 / 1;
 }
- 
+
 .editar-perfil-footer {
     justify-content: flex-start;
 }
- 
+
 .foto__body {
     display: flex;
     justify-content: space-around;
     text-align: center;
 }
- 
+
 @media (min-width: 960px) {
     .editar-perfil-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: start;
     }
 }
- 
- 
+
+
 .foto-upload__input {
     position: absolute;
     width: 1px;
@@ -43,7 +61,7 @@
     clip: rect(0, 0, 0, 0);
     border: 0;
 }
- 
+
 .foto-upload__preview {
     width: 5rem;
     height: 5rem;
@@ -52,7 +70,7 @@
     border: 2px solid var(--color-white);
     box-shadow: var(--shadow-sm);
 }
- 
+
 .foto-upload__text {
     margin: 0;
     font-size: var(--text-sm);
@@ -60,14 +78,14 @@
     color: var(--color-gray-700);
     text-align: center;
 }
- 
+
 .foto-upload__hint {
     margin: 0;
     font-size: var(--text-xs);
     color: var(--text-muted);
     text-align: center;
 }
- 
+
 .foto-upload__area {
     display: flex;
     flex-direction: column;
@@ -81,7 +99,7 @@
     cursor: pointer;
     transition: border-color 120ms ease, background 120ms ease;
 }
- 
+
 /* ── Zona de perigo: remoção de conta ── */
 .zona-perigo {
     margin-top: var(--space-8);
@@ -93,16 +111,15 @@
     flex-direction: column;
     gap: var(--space-4);
 }
- 
+
 .zona-perigo__aviso {
     margin: 0;
     font-size: var(--text-sm);
     color: var(--text);
 }
- 
+
 .zona-perigo__acoes {
     display: flex;
     gap: var(--space-3);
     flex-wrap: wrap;
 }
- 

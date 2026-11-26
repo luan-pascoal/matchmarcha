@@ -175,14 +175,18 @@ export function HomePage({ usuario, dadosUsuario, carregarUsuario, cidades }) {
           <AlertaVeiculo onClose={() => setMostrarMsgVeiculo(false)} />
         )}
 
-        <section className="home-hero" aria-labelledby="home-titulo">
-          <h1 id="home-titulo" className="home-hero__title">
-            Encontre instrutores perto de você
-          </h1>
-          <p className="home-hero__text">
-            Compare valores, horários e categorias. Agende suas aulas de direção com
-            profissionais autônomos em um só lugar.
-          </p>
+        <section className="home-page-top" aria-labelledby="home-titulo">
+          <div className="home-page__header">
+            <div>
+              <h1 id="home-titulo" className="home-page__title">
+                Encontre instrutores perto de você
+              </h1>
+              <p className="home-page__subtitle">
+                Compare valores, horários e categorias. Agende suas aulas de direção com
+                profissionais autônomos em um só lugar.
+              </p>
+            </div>
+          </div>
         </section>
 
         <section className="home-search" aria-label="Buscar instrutores">

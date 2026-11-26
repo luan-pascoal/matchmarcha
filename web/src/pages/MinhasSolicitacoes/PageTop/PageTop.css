@@ -1,9 +1,7 @@
 /* --------------------------------------------------------------------------
    [SolicitacoesHeader]
    Título + subtítulo à esquerda. À direita, na mesma linha, o dropdown
-   de filtro seguido do contador total. .solic-page-top agrupa header +
-   divisor com espaçamento PEQUENO entre eles (a linha fica logo abaixo
-   do subtítulo/dropdown); o espaço maior até a lista vem do gap do
+   de filtro seguido do contador total. O espaço até a lista vem do gap do
    .stack--lg no componente pai.
 -------------------------------------------------------------------------- */
 .solic-page-top {
@@ -17,7 +15,6 @@
   justify-content: space-between;
   gap: var(--space-4);
   flex-wrap: wrap;
-  margin-bottom: var(--space-3);
 }
 
 .solic-page__title {
@@ -105,4 +102,3 @@
   color: var(--text-muted);
   pointer-events: none;
 }
-

@@ -8,7 +8,11 @@
 
 /* ── Cabeçalho da página ── */
 .editar-instrutor-page__header {
-  margin-bottom: var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
 }
 
 .editar-instrutor-page__title {

@@ -2,9 +2,10 @@
 
 .instrutor-page__back {
   display: inline-flex;
+  align-self: flex-start;
+  justify-self: start;
   align-items: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-6);
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-primary);
@@ -44,6 +45,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-4);
+  box-sizing: border-box;
+  width: 100%;
   max-width: 32rem;
   margin-inline: auto;
   padding: var(--space-12) var(--space-6);

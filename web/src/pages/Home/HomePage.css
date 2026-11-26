@@ -1,19 +1,24 @@
 /* Página inicial — vitrine de instrutores */
 
-.home-hero {
-  margin-bottom: var(--space-4);
+.home-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
 }
 
-.home-hero__title {
+.home-page__title {
   margin: 0 0 var(--space-2);
-  font-size: clamp(1.5rem, 2.5vw, var(--text-2xl));
+  font-size: var(--text-2xl);
+  font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--color-gray-700);
 }
 
-.home-hero__text {
+.home-page__subtitle {
   margin: 0;
-  max-width: 42rem;
+  font-size: var(--text-sm);
   color: var(--text-muted);
   font-family: var(--font-serif);
 }

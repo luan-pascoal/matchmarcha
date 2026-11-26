@@ -425,11 +425,15 @@ export function EditarPerfilInstrutor({ dadosUsuario, usuario, msgErro, atualiza
                     )}
 
                     {/* Cabeçalho da página */}
-                    <div className="editar-instrutor-page__header">
-                        <h1 className="editar-instrutor-page__title">Editar perfil</h1>
-                        <p className="editar-instrutor-page__subtitle">
-                            Atualize seus dados pessoais e as informações correspondentes às suas aulas.
-                        </p>
+                    <div className="editar-instrutor-page-top">
+                        <div className="editar-instrutor-page__header">
+                            <div>
+                                <h1 className="editar-instrutor-page__title">Editar perfil</h1>
+                                <p className="editar-instrutor-page__subtitle">
+                                    Atualize seus dados pessoais e as informações correspondentes às suas aulas.
+                                </p>
+                            </div>
+                        </div>
                     </div>
 
                     {/* Erro em Exibir os Dados do Usuário */}

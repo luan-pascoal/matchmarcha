@@ -83,10 +83,12 @@ export function VerInstrutor({ usuario, dadosUsuario, carregarUsuario, cidades }
       <AppLayout headerRight={
         usuario?.logado ? <SiteHeaderLoggedActions dadosUsuario={dadosUsuario} carregarUsuario={carregarUsuario} tipoUsuario={usuario.usuario.tipo} /> : <SiteHeaderGuestActions />
       }>
-        <div className="instrutor-status instrutor-status--loading" role="status" aria-live="polite">
-          <div className="instrutor-status__spinner" aria-hidden="true" />
-          <p className="instrutor-status__text">Carregando perfil do instrutor...</p>
-        </div>
+      <div className="stack stack--lg">
+          <div className="instrutor-status instrutor-status--loading" role="status" aria-live="polite">
+            <div className="instrutor-status__spinner" aria-hidden="true" />
+            <p className="instrutor-status__text">Carregando perfil do instrutor...</p>
+          </div>
+      </div>
       </AppLayout>
     );
   }
@@ -97,14 +99,16 @@ export function VerInstrutor({ usuario, dadosUsuario, carregarUsuario, cidades }
       <AppLayout headerRight={
         usuario?.logado ? <SiteHeaderLoggedActions dadosUsuario={dadosUsuario} carregarUsuario={carregarUsuario} tipoUsuario={usuario.usuario.tipo} /> : <SiteHeaderGuestActions />
       }>
-        <div className="instrutor-status instrutor-status--error" role="alert">
-          <span className="instrutor-status__icon" aria-hidden="true">!</span>
-          <h1 className="instrutor-status__title">Ops, algo deu errado</h1>
-          <p className="instrutor-status__text">{erro}</p>
-          <Link className="btn btn--square btn--primary" to="/">
-            ← Voltar para a página inicial
-          </Link>
-        </div>
+      <div className="stack stack--lg">
+          <div className="instrutor-status instrutor-status--error" role="alert">
+            <span className="instrutor-status__icon" aria-hidden="true">!</span>
+            <h1 className="instrutor-status__title">Ops, algo deu errado</h1>
+            <p className="instrutor-status__text">{erro}</p>
+            <Link className="btn btn--square btn--primary" to="/">
+              ← Voltar para a página inicial
+            </Link>
+          </div>
+      </div>
       </AppLayout>
     );
   }
@@ -115,14 +119,16 @@ export function VerInstrutor({ usuario, dadosUsuario, carregarUsuario, cidades }
       <AppLayout headerRight={
         usuario?.logado ? <SiteHeaderLoggedActions dadosUsuario={dadosUsuario} carregarUsuario={carregarUsuario} tipoUsuario={usuario.usuario.tipo} /> : <SiteHeaderGuestActions />
       }>
-        <div className="instrutor-status instrutor-status--empty">
-          <span className="instrutor-status__icon" aria-hidden="true">?</span>
-          <h1 className="instrutor-status__title">Instrutor não encontrado</h1>
-          <p className="instrutor-status__text">O perfil que você procura não existe ou foi removido.</p>
-          <Link className="btn btn--square btn--primary" to="/">
-            ← Voltar para a página inicial
-          </Link>
-        </div>
+      <div className="stack stack--lg">
+          <div className="instrutor-status instrutor-status--empty">
+            <span className="instrutor-status__icon" aria-hidden="true">?</span>
+            <h1 className="instrutor-status__title">Instrutor não encontrado</h1>
+            <p className="instrutor-status__text">O perfil que você procura não existe ou foi removido.</p>
+            <Link className="btn btn--square btn--primary" to="/">
+              ← Voltar para a página inicial
+            </Link>
+          </div>
+      </div>
       </AppLayout>
     );
   }
@@ -132,35 +138,36 @@ export function VerInstrutor({ usuario, dadosUsuario, carregarUsuario, cidades }
     <AppLayout headerRight={
       usuario?.logado ? <SiteHeaderLoggedActions dadosUsuario={dadosUsuario} carregarUsuario={carregarUsuario} tipoUsuario={usuario.usuario.tipo} /> : <SiteHeaderGuestActions />
     } footerRight={`Perfil de ${instrutor.nome}`}>
+      <div className="stack stack--lg">
+        <Link className="instrutor-page__back" to="/#instrutores">
+          ← Voltar para instrutores
+        </Link>
 
-      <Link className="instrutor-page__back" to="/#instrutores">
-        ← Voltar para instrutores
-      </Link>
+        <div className="instrutor-page__grid">
 
-      <div className="instrutor-page__grid">
+          {alertaSucesso && (
+            <AlertaSucesso
+              key={alertaId}
+              mensagem={alertaSucesso}
+              onClose={() => setAlertaSucesso(null)}
+            />
+          )}
 
-        {alertaSucesso && (
-          <AlertaSucesso
-            key={alertaId}
-            mensagem={alertaSucesso}
-            onClose={() => setAlertaSucesso(null)}
+          <InfosInstrutor
+            instrutor={instrutor}
+            veiculos={veiculos}
           />
-        )}
 
-        <InfosInstrutor
-          instrutor={instrutor}
-          veiculos={veiculos}
-        />
+          <AcoesInstrutor
+            usuario={usuario}
+            instrutor={instrutor}
+            cidades={cidades}
+            handleSolicitarAula={handleSolicitarAula}
+            setPopupSolicitarAula={setPopupSolicitarAula}
+            popupSolicitarAula={popupSolicitarAula}
+          />
 
-        <AcoesInstrutor
-          usuario={usuario}
-          instrutor={instrutor}
-          cidades={cidades}
-          handleSolicitarAula={handleSolicitarAula}
-          setPopupSolicitarAula={setPopupSolicitarAula}
-          popupSolicitarAula={popupSolicitarAula}
-        />
-
+        </div>
       </div>
     </AppLayout>
   );
