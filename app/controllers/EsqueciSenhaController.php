@@ -26,6 +26,7 @@ class EsqueciSenhaController extends EsqueciSenha {
             return;
         }
 
+        // Só envia o email se o usuário existir
         if($this->usuarioEncontrado){
 
             $erros = $this->enviarEmail($erros);
@@ -35,13 +36,14 @@ class EsqueciSenhaController extends EsqueciSenha {
                 echo json_encode(["Erro" => $erros]);
                 return;
             }
-
-            http_response_code(200);
-            echo json_encode([
-                "sucesso" => true
-            ]);
-            
         }
+
+        // A resposta de sucesso é a mesma existindo ou não o email,
+        // para não revelar quem possui conta no sistema
+        http_response_code(200);
+        echo json_encode([
+            "sucesso" => true
+        ]);
 
     }
 
@@ -55,9 +57,9 @@ class EsqueciSenhaController extends EsqueciSenha {
         // random_bytes() = gera numeros binarios aleatorios, bin2he() = converte esses numeros binarios para hexadecimal
         $this -> selector = bin2hex(random_bytes(8));
 
-        // Queremos inserir $token no bd antes de converter para hexadecimal
-        // Ent so iremos converter $token no link da $url
-        $this -> token = random_bytes(32);
+        // Convertemos para hexadecimal já na criação: o password_hash (bcrypt) não aceita
+        // o byte nulo, que pode aparecer nos bytes gerados pelo random_bytes()
+        $this -> token = bin2hex(random_bytes(32));
 
         // Data de expiração
         // date("U") contador de segundos, conta todos segundos desde 1970
@@ -83,7 +85,7 @@ class EsqueciSenhaController extends EsqueciSenha {
 
         if ($emailChecado === false){
             $erros["bd"] = "Erro interno ao recuperar senha do usuário. Tente novamente.";
-            return;                 
+            return $erros;
         }
 
         if(empty($emailChecado)){
@@ -112,7 +114,7 @@ class EsqueciSenhaController extends EsqueciSenha {
         if ($resultado === false){
 
             $erros["bd"] = "Erro interno ao recuperar senha do usuário. Tente novamente.";
-            return;
+            return $erros;
 
         }else{
 
@@ -123,7 +125,7 @@ class EsqueciSenhaController extends EsqueciSenha {
 
             if($inserirToken === false){
                 $erros["bd"] = "Erro interno ao recuperar senha do usuário. Tente novamente.";
-                return; 
+                return $erros;
             }
           
         }
@@ -135,9 +137,17 @@ class EsqueciSenhaController extends EsqueciSenha {
     // Essa função é responsável por enviar o email de mudança de senha
     public function enviarEmail($erros){
 
+        $env = parse_ini_file(__DIR__ . "/../../.env");
+        
+        if ($env === false) {
+            error_log("Arquivo .env não encontrado ou inválido");
+            $erros["bd"] = "Erro interno ao recuperar senha do usuário. Tente novamente.";
+            return $erros;
+        }
+
         // A partir do ? são tudo parâmetros $get
         // A url ficara assim, por ex: http://localhost/logintest/create-new-password.php?selector=abc123&token=4f8a9c
-        $url = "http://localhost:5173/nova-senha?selector=" . $this->selector . "&token=" . bin2hex($this->token);
+        $url = "http://localhost:5173/nova-senha?selector=" . $this->selector . "&token=" . $this->token;
         
         require_once __DIR__ . "/../core/phpmailer/src/Exception.php";
         require_once __DIR__ . "/../core/phpmailer/src/PHPMailer.php";
@@ -149,8 +159,8 @@ class EsqueciSenhaController extends EsqueciSenha {
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'logintestwng@gmail.com'; // seu email
-        $mail->Password   = 'atnsixatmferxqbo';       // senha de app do Gmail
+        $mail->Username = $env['SMTP_USERNAME']; // seu email
+        $mail->Password = $env['SMTP_PASSWORD']; // senha de app do Gmail
         $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 
@@ -159,14 +169,14 @@ class EsqueciSenhaController extends EsqueciSenha {
 
         // REMETENTE
         //faz com que o cabeçalho From do email fique: LoginTest Website <logintestwng@gmail.com>
-        $mail->setFrom('logintestwng@gmail.com', 'LoginTest Website');
+        $mail->setFrom($env['SMTP_USERNAME'], 'MatchMarcha');
 
         // DESTINATÁRIO
         $mail->addAddress($this->email);
 
         // CONTEÚDO
         $mail->isHTML(true);
-        $mail->Subject = 'Reset your password for the LoginTest website';
+        $mail->Subject = 'Reset your password for the MatchMarcha website';
         $mail->Body = '<p>We received a password reset request.</p>
         <p>If you did not make this request, you can ignore this email.</p>
         <p>Here is your password reset link:</p>
@@ -178,11 +188,10 @@ class EsqueciSenhaController extends EsqueciSenha {
         // Alguns clientes mostram apenas texto puro (AltBody)
         $mail->AltBody = 'Copy and paste this link into your browser: ' . $url;
 
-        if(!$mail->send()){  
-                              
+        if(!$mail->send()){
+            error_log("Erro PHPMailer: " . $mail->ErrorInfo);
             $erros["bd"] = "Erro interno ao recuperar senha do usuário. Tente novamente.";
-            return; 
-
+            return $erros;
         }
 
         return $erros;
@@ -190,7 +199,4 @@ class EsqueciSenhaController extends EsqueciSenha {
 }
 }
 
-
 ?>
-
-
