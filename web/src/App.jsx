@@ -336,8 +336,6 @@ function App() {
         }
       />
 
-
-      <Route path="/ajuda" element={<ErrorPage tipo="desenvolvimento" />} />
       <Route path="/termos" element={<ErrorPage tipo="desenvolvimento" />} />
       <Route path="*" element={<ErrorPage tipo="404" />} />
     </Routes>

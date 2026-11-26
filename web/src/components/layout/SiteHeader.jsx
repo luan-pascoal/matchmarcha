@@ -131,14 +131,13 @@ export function SiteHeaderLoggedActions({ dadosUsuario, tipoUsuario, carregarUsu
                 </Link>
                 <Link to="/veiculos" onClick={() => setMenuAberto(false)}>Meus Veiculos</Link>
                 <Link to="/minhas-solicitacoes" onClick={() => setMenuAberto(false)}>Minhas Solicitações</Link>
-                <Link to="/ajuda" onClick={() => setMenuAberto(false)}>Ajuda</Link>
               </>
             ) : (
               <>
                 <Link to="/chat" onClick={() => setMenuAberto(false)}>Mensagens</Link>
                 <Link to="/minhas-aulas" onClick={() => setMenuAberto(false)}>Minhas Aulas</Link>
                 <Link to="/editar-perfil" onClick={() => setMenuAberto(false)}>Editar Perfil</Link>
-                <Link to="/ajuda" onClick={() => setMenuAberto(false)}>Ajuda</Link>
+
               </>
             )
             }
