@@ -5,13 +5,29 @@ export function CardVeiculo({ veiculo, onEditar, onExcluir }) {
 
     const isMoto = veiculo.tipo === 'M';
     const temPedalAux =  veiculo.pedalAux === 'S';
+    const LOGO_PADRAO = '/logos/sem-logo.png';
+
+    function usarLogoPadrao(e) {
+
+        const img = e.currentTarget;
+        if (img.getAttribute('src') !== LOGO_PADRAO) {
+            img.src = LOGO_PADRAO;
+            img.alt = 'Logo não encontrada';
+        }
+
+    }
 
     return (
         <article className="veiculo-card">
 
             {/* Imagem / logo da marca */}
             <div className="veiculo-card__img">
-                <img className="veiculo-card__img-placeholder" src={`/logos/${veiculo.marca}.png`} alt={`Logo ${veiculo.marca}`} />
+                <img
+                    className="veiculo-card__img-placeholder"
+                    src={`/logos/${veiculo.marca}.png`}
+                    alt={`Logo ${veiculo.marca}`}
+                    onError={usarLogoPadrao}
+                />
             </div>
 
             {/* Tipo + marca + modelo */}
