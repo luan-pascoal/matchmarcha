@@ -4,13 +4,13 @@ class Usuario {
 
     protected function checarEmail($email){
 
-        return DataBase::table('tb_usuario') -> select() -> where("Usu_email = :email", ["email" => $email]);
+        return DataBase::table('Tb_Usuario') -> select() -> where("Usu_email = :email", ["email" => $email]);
 
     }
 
     protected function checarCpf($cpf){
 
-        return DataBase::table('tb_usuario') -> select() -> where("Usu_cpf = :cpf", ["cpf" => $cpf]);
+        return DataBase::table('Tb_Usuario') -> select() -> where("Usu_cpf = :cpf", ["cpf" => $cpf]);
 
     }
 
@@ -22,24 +22,24 @@ class Usuario {
             "Usu_email" => $email, 
             "Usu_senha" => $senhaHash, 
             "Usu_cpf" => $cpf, 
-            "Usu_genero" => $genero, 
+            "Usu_genero" => $genero === "Masculino" ? "M" : "F",
             "Usu_foto" => $foto,
             "Usu_statusonline" => $status_online
         ];
         
-        return DataBase::table('tb_usuario') -> insert($arr);
+        return DataBase::table('Tb_Usuario') -> insert($arr);
 
     }
 
     public function acharUsuario($email){
 
-        return DataBase::table('tb_usuario')->select()->where("Usu_email = :email", ["email" => $email]);
+        return DataBase::table('Tb_Usuario')->select()->where("Usu_email = :email", ["email" => $email]);
 
     }
 
     protected function listarUsuario($id){
 
-        return DataBase::table('tb_usuario')->select()->where("Usu_id = :id", ["id" => $id]);
+        return DataBase::table('Tb_Usuario')->select()->where("Usu_id = :id", ["id" => $id]);
 
     }
 
@@ -48,10 +48,10 @@ class Usuario {
         $dados = [
             "Usu_nome" => $nome,
             "Usu_email" => $email,
-            "Usu_genero" => $genero
+            "Usu_genero" => $genero === "Masculino" ? "M" : "F"
         ];
 
-        return DataBase::table('tb_usuario')->update($dados)->where("Usu_id = :id", ["id" => $id]);
+        return DataBase::table('Tb_Usuario')->update($dados)->where("Usu_id = :id", ["id" => $id]);
 
     }
 
@@ -61,7 +61,7 @@ class Usuario {
             "Usu_foto" => $foto
         ];
 
-        return DataBase::table('tb_usuario')->update($dados)->where("Usu_id = :id", ["id" => $id]);
+        return DataBase::table('Tb_Usuario')->update($dados)->where("Usu_id = :id", ["id" => $id]);
 
     }
 
@@ -73,13 +73,13 @@ class Usuario {
             "Usu_senha" => $senhaHash
         ];
 
-        return DataBase::table('tb_usuario')->update($dados)->where("Usu_id = :id", ["id" => $id]);
+        return DataBase::table('Tb_Usuario')->update($dados)->where("Usu_id = :id", ["id" => $id]);
 
     }
 
     protected function removerUsuario($id){
 
-        return DataBase::table('tb_usuario')->delete()->where("Usu_id = :id", ["id" => $id]);
+        return DataBase::table('Tb_Usuario')->delete()->where("Usu_id = :id", ["id" => $id]);
 
     }
 

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { SiteNavLinks } from './SiteHeader';
+import logoMatchMarcha from '../../assets/images/logo-matchmarcha.jpeg';
 
 export function AppLayout({
   children,
@@ -23,7 +24,7 @@ export function AppLayout({
         <div className="container app-header__inner">
           <div className="app-header__start">
             <Link className="brand" to="/" aria-label="Ir para a página inicial">
-              <span className="brand__mark" aria-hidden="true" />
+              <img className="brand__mark" src={logoMatchMarcha} alt="" width="40" height="40" />
               <span className="brand__text">
                 <span className="brand__title">{title}</span>
                 <span className="brand__subtitle">{subtitle}</span>

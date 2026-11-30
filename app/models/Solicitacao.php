@@ -4,25 +4,25 @@ class Solicitacao{
 
     protected function acharCidade($id){
 
-        return DataBase::table('tb_cidade')->select()->where("Cid_id = :id", ["id" => $id]);
+        return DataBase::table('Tb_Cidade')->select()->where("Cid_id = :id", ["id" => $id]);
 
     }
 
     protected function acharUsuario($id){
 
-        return DataBase::table('tb_usuario')->select()->where("Usu_id = :id", ["id" => $id]);
+        return DataBase::table('Tb_Usuario')->select()->where("Usu_id = :id", ["id" => $id]);
 
     }
 
     protected function acharInstrutor($id){
 
-        return DataBase::table('tb_instrutor')->select()->where("Ins_id = :id", ["id" => $id]);
+        return DataBase::table('Tb_Instrutor')->select()->where("Ins_id = :id", ["id" => $id]);
 
     }
 
     protected function checarSolicitacoes($usuarioId, $instrutorId){
 
-        return DataBase::table('tb_solicitacaoAula')->select()->where(
+        return DataBase::table('Tb_SolicitacaoAula')->select()->where(
             "Slc_status = :status AND Slc_usuarioid = :usuarioId AND Slc_instrutorid = :instrutorId",
             [
                 "status" => "PENDENTE",
@@ -44,7 +44,7 @@ class Solicitacao{
             "Slc_instrutorid" => $instrutorId
         ];
 
-        return DataBase::table('tb_solicitacaoAula')->insert($arr);
+        return DataBase::table('Tb_SolicitacaoAula')->insert($arr);
 
     }
 
@@ -78,7 +78,7 @@ class Solicitacao{
             ':status' => $status
         ];
 
-        return Database::table('tb_solicitacaoaula')->raw($sql, $params);
+        return Database::table('Tb_SolicitacaoAula')->raw($sql, $params);
 
     }
 
@@ -97,13 +97,13 @@ class Solicitacao{
             ':instrutorId' => $instrutorId
         ];
 
-        return Database::table('tb_solicitacaoaula')->raw($sql, $params);
+        return Database::table('Tb_SolicitacaoAula')->raw($sql, $params);
 
     }
 
     protected function contarTotal($instrutorId, $status){
 
-        return DataBase::table('tb_solicitacaoaula')->columns('COUNT(*) as total')->select()
+        return DataBase::table('Tb_SolicitacaoAula')->columns('COUNT(*) as total')->select()
         ->where('Slc_instrutorid = :instrutorId AND Slc_status = :status', [
             ':instrutorId' => $instrutorId,
             ':status'      => $status,
@@ -113,7 +113,7 @@ class Solicitacao{
 
     protected function acharSolicitacao($id){
 
-        return Database::table('tb_solicitacaoaula')->select()->where('Slc_id = :id', [':id' => $id]);
+        return Database::table('Tb_SolicitacaoAula')->select()->where('Slc_id = :id', [':id' => $id]);
 
     }
 
@@ -123,7 +123,7 @@ class Solicitacao{
             "Slc_status" => $status
         ];
 
-        return Database::table('tb_solicitacaoaula')->update($dados)->where('Slc_id = :id', [':id' => $id]);
+        return Database::table('Tb_SolicitacaoAula')->update($dados)->where('Slc_id = :id', [':id' => $id]);
     }
 }
 

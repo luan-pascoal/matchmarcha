@@ -97,7 +97,9 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--color-primary), #0b5bd0);
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
   box-shadow: var(--shadow-sm);
 }
 

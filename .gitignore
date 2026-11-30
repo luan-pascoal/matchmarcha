@@ -1,3 +1,6 @@
 /uploads/
 vendor/
 .env
+.local/
+.env.*
+!.env.example
