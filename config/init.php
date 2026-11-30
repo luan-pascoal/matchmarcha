@@ -8,7 +8,7 @@ $dotenv->load();
 define ("db_host", "localhost");
 define ("db_user", "root");
 define ("db_password", "");
-define ("db_name", "login_test");
+define ("db_name", "matchmarcha");
 
 /* 
 

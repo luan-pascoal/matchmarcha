@@ -1,11 +1,24 @@
 import Carro from '../../assets/images/icons/carro.png';
 import Moto from '../../assets/images/icons/moto.png';
 
+// Lista as imagens de public/logos
+// Chave: nome em minúsculas | Valor: caminho real
+const LOGOS = Object.fromEntries(
+    Object.keys(import.meta.glob('/public/logos/**/*.png')).map(caminho => {
+        const url = caminho.replace('/public', '');
+        return [url.slice('/logos/'.length, -4).normalize('NFC').toLowerCase(), url];
+    })
+);
+
 export function CardVeiculo({ veiculo, onEditar, onExcluir }) {
 
     const isMoto = veiculo.tipo === 'M';
     const temPedalAux =  veiculo.pedalAux === 'S';
     const LOGO_PADRAO = '/logos/sem-logo.png';
+
+    // Busca a logo ignorando maiúsculas e minúsculas (HONDA = Honda)
+    const arquivo = LOGOS[veiculo.marca?.trim().normalize('NFC').toLowerCase()];
+    const logo = arquivo ? encodeURI(arquivo) : LOGO_PADRAO;
 
     function usarLogoPadrao(e) {
 
@@ -24,8 +37,8 @@ export function CardVeiculo({ veiculo, onEditar, onExcluir }) {
             <div className="veiculo-card__img">
                 <img
                     className="veiculo-card__img-placeholder"
-                    src={`/logos/${veiculo.marca}.png`}
-                    alt={`Logo ${veiculo.marca}`}
+                    src={logo}
+                    alt={arquivo ? `Logo ${veiculo.marca}` : 'Logo não encontrada'}
                     onError={usarLogoPadrao}
                 />
             </div>
