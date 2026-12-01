@@ -4,13 +4,13 @@ class Contato{
 
     protected function acharUsuario($idUsuario){
 
-        return DataBase::table('tb_usuario')->select()->where("Usu_id = :idUsuario", ["idUsuario" => $idUsuario]);
+        return DataBase::table('Tb_Usuario')->select()->where("Usu_id = :idUsuario", ["idUsuario" => $idUsuario]);
 
     }
 
     protected function acharSolicitacaoAceita($idUsuario, $idInstrutor){
 
-        return DataBase::table('tb_solicitacaoaula')->select()->where(
+        return DataBase::table('Tb_SolicitacaoAula')->select()->where(
             "Slc_usuarioid = :idUsuario AND Slc_instrutorid = :idInstrutor AND Slc_status = :status",
             [
                 "idUsuario" => $idUsuario,
@@ -23,7 +23,7 @@ class Contato{
 
     protected function acharContatoDuplicado($idUsuario, $idInstrutor){
     
-        return DataBase::table('tb_contato')->select()->where(
+        return DataBase::table('Tb_Contato')->select()->where(
             "Ctt_usuarioid = :idUsuario AND Ctt_instrutorid = :idInstrutor AND Ctt_datadelete IS NULL",
             [
                 "idUsuario" => $idUsuario,
@@ -40,7 +40,7 @@ class Contato{
             "Ctt_instrutorid" => $idInstrutor
         ];
 
-        return DataBase::table('tb_contato')->insert($arr);
+        return DataBase::table('Tb_Contato')->insert($arr);
 
     }
 
@@ -52,7 +52,7 @@ class Contato{
             "Msg_contatoid" => $idContato
         ];
 
-        return DataBase::table('tb_mensagem')->insert($arr);
+        return DataBase::table('Tb_Mensagem')->insert($arr);
 
     }
 
@@ -89,20 +89,20 @@ class Contato{
     // Descobre quais instrutores, este usuario tem contato
     protected function listarContatosUsuario($idUsuario){
 
-        return DataBase::table('tb_contato')->raw("
+        return DataBase::table('Tb_Contato')->raw("
             SELECT c.Ctt_id, c.Ctt_usuarioid, c.Ctt_instrutorid,
                 u.Usu_id AS outro_id, u.Usu_nome AS outro_nome, u.Usu_foto AS outro_foto,
                     m.Msg_texto, m.Msg_remetente, m.Msg_anexocaminho, m.Msg_anexotipo, m.Msg_datacriacao
-            FROM tb_contato c
-                JOIN tb_instrutor i ON i.Ins_id = c.Ctt_instrutorid
-                    JOIN tb_usuario u ON u.Usu_id = i.Ins_usuarioid
+            FROM Tb_Contato c
+                JOIN Tb_Instrutor i ON i.Ins_id = c.Ctt_instrutorid
+                    JOIN Tb_Usuario u ON u.Usu_id = i.Ins_usuarioid
                         JOIN (
                             SELECT Msg_contatoid, Msg_texto, Msg_remetente, Msg_anexocaminho, Msg_anexotipo, Msg_datacriacao,
                                 ROW_NUMBER() OVER (
                                     PARTITION BY Msg_contatoid
                                     ORDER BY Msg_datacriacao DESC
                                 ) AS rn
-                                    FROM tb_mensagem
+                                    FROM Tb_Mensagem
                                         WHERE Msg_datadelete IS NULL
                                         AND Msg_ocultousuario IS NULL
                         ) m ON m.Msg_contatoid = c.Ctt_id AND m.rn = 1
@@ -117,19 +117,19 @@ class Contato{
     // Descobre quais alunos, este instrutor tem contato
     protected function listarContatosInstrutor($idInstrutor){
 
-        return DataBase::table('tb_contato')->raw("
+        return DataBase::table('Tb_Contato')->raw("
             SELECT c.Ctt_id, c.Ctt_usuarioid, c.Ctt_instrutorid,
                 u.Usu_id AS outro_id, u.Usu_nome AS outro_nome, u.Usu_foto AS outro_foto,
                     m.Msg_texto, m.Msg_remetente, m.Msg_anexocaminho, m.Msg_anexotipo, m.Msg_datacriacao
-                FROM tb_contato c
-                    JOIN tb_usuario u ON u.Usu_id = c.Ctt_usuarioid
+                FROM Tb_Contato c
+                    JOIN Tb_Usuario u ON u.Usu_id = c.Ctt_usuarioid
                     JOIN (
                         SELECT Msg_contatoid, Msg_texto, Msg_remetente, Msg_anexocaminho, Msg_anexotipo, Msg_datacriacao,
                             ROW_NUMBER() OVER (
                                 PARTITION BY Msg_contatoid
                                 ORDER BY Msg_datacriacao DESC
                         ) AS rn
-            FROM tb_mensagem
+            FROM Tb_Mensagem
                 WHERE Msg_datadelete IS NULL
                 AND Msg_ocultoinstrutor IS NULL
             ) m ON m.Msg_contatoid = c.Ctt_id AND m.rn = 1
@@ -143,7 +143,7 @@ class Contato{
     
     public function acharContatoDoUsuario($idContato, $idUsuario, $idInstrutor){
 
-        return DataBase::table('tb_contato')->select()->where(
+        return DataBase::table('Tb_Contato')->select()->where(
             "Ctt_id = :idContato AND Ctt_datadelete IS NULL AND (Ctt_usuarioid = :idUsuario OR 
             Ctt_instrutorid = :idInstrutor)",[
                 "idContato" => $idContato,

@@ -8,7 +8,7 @@ $dotenv->load();
 define ("db_host", "localhost");
 define ("db_user", "root");
 define ("db_password", "");
-define ("db_name", "matchmarcha");
+define ("db_name", $_ENV["DB_NAME"] ?? "MatchMarcha");
 
 /* 
 
@@ -25,6 +25,11 @@ login_test2/app/model/
 */
 
 spl_autoload_register(function ($classname) {
+
+    if (strcasecmp($classname, 'DataBase') === 0) {
+        require_once __DIR__ . '/../app/core/Database.php';
+        return;
+    }
 
     $paths = [
         __DIR__ . '/../app/core/',
