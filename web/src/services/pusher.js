@@ -28,9 +28,9 @@ function criarPusherClient() {
         cluster: import.meta.env.VITE_PUSHER_CLUSTER,
         channelAuthorization: {
             transport: 'ajax',
-            endpoint: 'http://localhost/MatchMarcha/api/pusher/auth',
+            endpoint: '/api/pusher/auth',
             customHandler: ({ socketId, channelName }, callback) => {
-                fetch('http://localhost/MatchMarcha/api/pusher/auth', {
+                fetch('/api/pusher/auth', {
                     method: 'POST',
                     credentials: 'include',
                     headers: {
