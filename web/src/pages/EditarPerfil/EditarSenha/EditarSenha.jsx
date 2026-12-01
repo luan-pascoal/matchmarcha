@@ -57,7 +57,7 @@ export function EditarSenha({ usuario, dadosUsuario, carregarUsuario }) {
     return (
         <AppLayout 
         headerRight={
-            usuario?.logado ? <SiteHeaderLoggedActions usuario={dadosUsuario} carregarUsuario={carregarUsuario} /> : <SiteHeaderGuestActions />
+            usuario?.logado ? <SiteHeaderLoggedActions dadosUsuario={dadosUsuario} carregarUsuario={carregarUsuario} tipoUsuario={usuario.usuario.tipo} /> : <SiteHeaderGuestActions />
           }
         footerRight="Trocar senha">
             
