@@ -46,7 +46,7 @@ export function PopupExclusaoMensagem({
 
     const mensagensErro = respostas
       .filter((resposta) => resposta.status !== 200)
-      .flatMap((resposta) => Object.values(resposta.data?.Erro ?? null));
+      .flatMap((resposta) => Object.values(resposta.data?.Erro ?? {}));
 
     setMensagens((prev) =>
       prev.filter((m) => !idsComSucesso.includes(m.Msg_id))

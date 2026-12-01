@@ -158,7 +158,7 @@ export function Chat({
 
   // Efeito que escuta o canal private-usuario{id}
   useEffect(() => {
-    if (usuario?.usuario?.tipo !== "usuario" || !usuario.id) return;
+    if (usuario?.usuario?.tipo !== "usuario" || !usuario.usuario.id) return;
 
     const nomeCanal = `private-usuario${usuario.usuario.id}`;
     const canal = pusherClient.subscribe(nomeCanal);
@@ -178,8 +178,8 @@ export function Chat({
     document.addEventListener("visibilitychange", handleVisibility);
 
     return () => {
-      pusherClient.unbind("novo-contato", aoReceberEvento);
-      pusherClient.unbind("mensagem-recebida", aoReceberEvento);
+      canal.unbind("novo-contato", aoReceberEvento);
+      canal.unbind("mensagem-recebida", aoReceberEvento);
       pusherClient.unsubscribe(nomeCanal);
       document.removeEventListener("visibilitychange", handleVisibility);
     };
@@ -200,7 +200,7 @@ export function Chat({
     canal.bind("mensagem-recebida", aoReceberMensagem);
 
     return () => {
-      pusherClient.unbind("mensagem-recebida", aoReceberMensagem);
+      canal.unbind("mensagem-recebida", aoReceberMensagem);
       pusherClient.unsubscribe(nomeCanal);
     };
   }, [usuario.usuario.tipo, usuario.usuario.instrutor_id]);
@@ -251,9 +251,9 @@ export function Chat({
     canal.bind("mensagem-removida", aoRemoverMensagem);
 
     return () => {
-      pusherClient.unbind("nova-mensagem", aoReceberMensagem);
-      pusherClient.unbind("mensagem-editada", aoEditarMensagem);
-      pusherClient.unbind("mensagem-removida", aoRemoverMensagem);
+      canal.unbind("nova-mensagem", aoReceberMensagem);
+      canal.unbind("mensagem-editada", aoEditarMensagem);
+      canal.unbind("mensagem-removida", aoRemoverMensagem);
       pusherClient.unsubscribe(nomeCanal);
     };
   }, [contatoSelecionadoId]);
@@ -436,27 +436,9 @@ export function Chat({
           cidades={cidades}
           aulas={aulas}
           buscarAulas={buscarAulas}
+          dadosUsuario={dadosUsuario}
         />
       )}
-
-      <PopupCriacaoAula
-        aberto={popupCriacaoAberto}
-        fechar={() => setPopupCriacaoAberto(false)}
-        alunoInicial={
-          contatoSelecionado
-            ? {
-                id: contatoSelecionado.outro_id,
-                nome: contatoSelecionado.outro_nome,
-              }
-            : null
-        }
-        contatos={contatos}
-        cidades={cidades}
-        aulas={aulas}
-        buscarAulas={buscarAulas}
-        dadosUsuario={dadosUsuario}
-      />
-      
     </AppLayout>
   );
 }
