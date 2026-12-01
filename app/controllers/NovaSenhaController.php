@@ -22,8 +22,8 @@ class NovaSenhaController extends NovaSenha{
         $this->senha = $data["senha"] ?? null;
         $this->confirmacaoSenha = $data["confirmacaoSenha"] ?? null;
 
-        $this->validarSenha($erros);
-        $this->validarConfirmacaoSenha($erros);
+        $erros = $this->validarSenha($erros);
+        $erros = $this->validarConfirmacaoSenha($erros);
 
         if(!empty($erros)){
             http_response_code(422);
@@ -37,70 +37,48 @@ class NovaSenhaController extends NovaSenha{
         $resultado = $this->checarExpiracaoToken($this -> selector, $dataAtual);
 
         if($resultado === false){
-            http_response_code(422);
-            $erros["bd"] = "Erro interno ao redefinir senha do usuário. Tente novamente.";
-            return;
+            return $this->responderErro("Erro interno ao redefinir senha do usuário. Tente novamente.", "consultar token");
         }
 
         if(empty($resultado)){
-            http_response_code(422);
-            $erros["bd"] = "Não foi possível redefinir sua senha. O link pode ter expirado ou já ter sido utilizado. 
-            Solicite uma nova recuperação de senha.";
-            return;
+            return $this->responderErro("Não foi possível redefinir sua senha. O link pode ter expirado ou já ter sido utilizado. Solicite uma nova recuperação de senha.", "token nao encontrado ou expirado");
         }
 
-        // Token do bd (em binario)
+        // Token do bd (hash)
         $token = $resultado[0]->Rdf_token;
 
-        // Convertemos o token vindo da url para binario
-        // Fazemos isso pois iremos comparar com o valor de token q esta inserido no bd, e lá ele esta binario
-        $tokenBin = hex2bin($this->token);
-
-        // Comparando tokens
-        $tokenCheck = password_verify($tokenBin, $token);
+        // Comparando o token vindo da url com o hash salvo no bd
+        $tokenCheck = password_verify($this->token, $token);
 
         if($tokenCheck === false){
-            http_response_code(422);
-            $erros["bd"] = "XXXXX";
-            return;
+            return $this->responderErro("Não foi possível redefinir sua senha. O link pode ter expirado ou já ter sido utilizado. Solicite uma nova recuperação de senha.", "token nao confere");
         }
 
         $tokenId = $resultado[0]->Rdf_usuarioid;
         $usuario = $this->acharUsuario($tokenId);
 
         if($usuario === false){
-            http_response_code(422);
-            $erros["bd"] = "Erro interno ao redefinir senha do usuário. Tente novamente.";
-            return;
+            return $this->responderErro("Erro interno ao redefinir senha do usuário. Tente novamente.", "consultar usuario");
         }
 
         // Não tem esse email, n pode falar abertamente isso na msg de erro
         // Manda msg padrão
         if(empty($usuario)){
-            http_response_code(422);
-            $erros["bd"] = "Não foi possível redefinir sua senha. O link pode ter expirado ou já ter sido utilizado. 
-            Solicite uma nova recuperação de senha.";
-            return;
+            return $this->responderErro("Não foi possível redefinir sua senha. O link pode ter expirado ou já ter sido utilizado. Solicite uma nova recuperação de senha.", "usuario nao encontrado");
         }
 
         $atualizarSenha = $this->atualizarSenhaUsuario($this->senha, $tokenId);
 
         // Erro de statement ou erro de update (msg padrão)
         if($atualizarSenha === false){
-            http_response_code(422);
-            $erros["bd"] = "Não foi possível redefinir sua senha. O link pode ter expirado ou já ter sido utilizado.
-             Solicite uma nova recuperação de senha.";
-            return;
+            return $this->responderErro("Não foi possível redefinir sua senha. O link pode ter expirado ou já ter sido utilizado. Solicite uma nova recuperação de senha.", "atualizar senha");
         }
 
         $tokenRemovido = $this -> removerToken($tokenId);
 
         // Retorna falso se o id n existir, n pode falar, ent msg padrão
         if($tokenRemovido === false){
-            http_response_code(422);
-            $erros["bd"] = "Não foi possível redefinir sua senha. O link pode ter expirado ou já ter sido utilizado. 
-            Solicite uma nova recuperação de senha.";
-            return;
+            return $this->responderErro("Não foi possível redefinir sua senha. O link pode ter expirado ou já ter sido utilizado. Solicite uma nova recuperação de senha.", "remover token");
         }
 
         http_response_code(200);
@@ -108,6 +86,16 @@ class NovaSenhaController extends NovaSenha{
         echo json_encode([
             "sucesso" => true
         ]);
+
+    }
+
+
+    // Responde o erro para o front e registra no log em qual etapa a requisição falhou
+    private function responderErro($mensagem, $etapa){
+
+        error_log("Nova senha - falha na etapa: " . $etapa);
+        http_response_code(422);
+        echo json_encode(["Erro" => ["bd" => $mensagem]]);
 
     }
 
