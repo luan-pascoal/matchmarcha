@@ -3,13 +3,13 @@ class Veiculo {
 
     protected function checarCor($cor){
 
-        return DataBase::table('tb_cor')->select()->where("Cor_nome = :cor", ["cor" => $cor]);
+        return DataBase::table('Tb_Cor')->select()->where("Cor_nome = :cor", ["cor" => $cor]);
 
     }
 
     protected function encontrarMarca(){
 
-        $resultado = DataBase::table('tb_marca')->select()->where("Mrc_nome = :marca", ["marca" => $this->marca]);
+        $resultado = DataBase::table('Tb_Marca')->select()->where("Mrc_nome = :marca", ["marca" => $this->marca]);
 
         return !empty($resultado) ? $resultado[0]->Mrc_id : null;
 
@@ -21,13 +21,13 @@ class Veiculo {
             "Mrc_nome" => $this->marca
         ];
 
-        return DataBase::table('tb_marca') -> insert($arr);
+        return DataBase::table('Tb_Marca') -> insert($arr);
 
     }
 
     protected function encontrarModelo($marcaId, $ano){
 
-        $resultado = DataBase::table('tb_modelo')->select()->where(
+        $resultado = DataBase::table('Tb_Modelo')->select()->where(
             "Mod_nome = :nome AND Mod_marcaid = :marcaId AND Mod_ano = :ano",
             [
                 "nome"    => $this->modelo,
@@ -48,7 +48,7 @@ class Veiculo {
             "Mod_marcaid" => $marcaId
         ];
 
-        return DataBase::table('tb_modelo') -> insert($arr);
+        return DataBase::table('Tb_Modelo') -> insert($arr);
 
     }
 
@@ -65,12 +65,12 @@ class Veiculo {
             "Vcl_instrutorid" => $instrutorId,
         ];
 
-        return DataBase::table('tb_veiculo') -> insert($arr);
+        return DataBase::table('Tb_Veiculo') -> insert($arr);
     }
 
     protected function listarVeiculos($idInstrutor){
 
-        return DataBase::table('tb_veiculo')->raw("
+        return DataBase::table('Tb_Veiculo')->raw("
         SELECT
             v.Vcl_id AS id,
             v.Vcl_tipo AS tipo,
@@ -82,12 +82,12 @@ class Veiculo {
             m.Mod_nome AS modelo,
             m.Mod_ano AS ano,
             mc.Mrc_nome AS marca
-        FROM tb_veiculo v
-        JOIN tb_cor c
+        FROM Tb_Veiculo v
+        JOIN Tb_Cor c
             ON c.Cor_id = v.Vcl_corid
-        JOIN tb_modelo m
+        JOIN Tb_Modelo m
             ON m.Mod_id = v.Vcl_modeloid
-        JOIN tb_marca mc
+        JOIN Tb_Marca mc
             ON mc.Mrc_id = m.Mod_marcaid
         WHERE v.Vcl_instrutorid = :instrutorid
         ",
@@ -100,9 +100,9 @@ class Veiculo {
 
     protected function buscarVeiculoDoInstrutor($id, $instrutorId){
 
-        return DataBase::table('tb_veiculo')->raw("
+        return DataBase::table('Tb_Veiculo')->raw("
             SELECT Vcl_id AS id
-            FROM tb_veiculo
+            FROM Tb_Veiculo
             WHERE Vcl_id = :id
             AND Vcl_instrutorid = :instrutorid
         ",
@@ -119,14 +119,14 @@ class Veiculo {
             "Vcl_pedalaux" => $pedalAux,
         ];
 
-        return DataBase::table('tb_veiculo')
+        return DataBase::table('Tb_Veiculo')
         ->update($dados)
         ->where("Vcl_id = :id AND Vcl_instrutorid = :instrutorid" , ["id" => $id,  "instrutorid"  => $instrutorId]);
     }
 
     protected function excluirVeiculo($id, $instrutorId){
 
-        return DataBase::table('tb_veiculo')
+        return DataBase::table('Tb_Veiculo')
         ->delete()
         ->where("Vcl_id = :id AND Vcl_instrutorid = :instrutorid",["id" => $id,  "instrutorid"  => $instrutorId]);
 

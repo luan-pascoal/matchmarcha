@@ -4,13 +4,13 @@ class Instrutor{
 
     public function acharCidade($id){
 
-        return DataBase::table('tb_cidade')->select()->where("Cid_id = :id", ["id" => $id]);
+        return DataBase::table('Tb_Cidade')->select()->where("Cid_id = :id", ["id" => $id]);
 
     }
 
     public function checarCnh($cnh){
 
-        return DataBase::table('tb_instrutor') -> select() -> where("Ins_cnh = :cnh", ["cnh" => $cnh]);
+        return DataBase::table('Tb_Instrutor') -> select() -> where("Ins_cnh = :cnh", ["cnh" => $cnh]);
 
     }
 
@@ -30,13 +30,13 @@ class Instrutor{
             "Ins_cidadeid" => $cidadeId,
         ];
 
-        return DataBase::table('tb_instrutor') -> insert($arr);
+        return DataBase::table('Tb_Instrutor') -> insert($arr);
 
     }
 
     public function listarUnicoInstrutor($id){
 
-        return DataBase::table('tb_instrutor')->raw(" 
+        return DataBase::table('Tb_Instrutor')->raw("
             SELECT
             u.Usu_id,
             u.Usu_nome,
@@ -71,7 +71,7 @@ class Instrutor{
 
         $porPagina = (int) $porPagina;
         $offset = (int) $offset;
-        
+
         $sql = "
         SELECT
         i.Ins_id           AS instrutor_id,
@@ -115,7 +115,7 @@ class Instrutor{
                 $sql .= " AND i.Ins_aulapreco <= :precoMax";
                 $params[':precoMax'] = (int)$precoMax;
             }
-            
+
         }
 
         $sql .= "
@@ -124,7 +124,7 @@ class Instrutor{
                 LIMIT $porPagina OFFSET $offset
         ";
 
-        return DataBase::table('tb_instrutor')->raw($sql, $params);
+        return DataBase::table('Tb_Instrutor')->raw($sql, $params);
     }
 
 
@@ -165,7 +165,7 @@ class Instrutor{
                 }
         }
 
-        return DataBase::table('tb_instrutor')->raw($sql, $params);
+        return DataBase::table('Tb_Instrutor')->raw($sql, $params);
     }
 
 
@@ -176,7 +176,7 @@ class Instrutor{
             "Ins_descricao" => $descricao
         ];
 
-        return DataBase::table('tb_instrutor')->update($dados)->where("Ins_id = :id", ["id" => $id]);
+        return DataBase::table('Tb_Instrutor')->update($dados)->where("Ins_id = :id", ["id" => $id]);
 
     }
 
@@ -187,13 +187,13 @@ class Instrutor{
             "Ins_aulatipo" => $categoria
         ];
 
-        return DataBase::table('tb_instrutor')->update($dados)->where("Ins_id = :id", ["id" => $id]);
+        return DataBase::table('Tb_Instrutor')->update($dados)->where("Ins_id = :id", ["id" => $id]);
     }
-    
+
     public function removerInstrutor($id){
 
-        return DataBase::table('tb_instrutor')->delete()->where("Ins_id = :id",["id" => $id]);
-        
+        return DataBase::table('Tb_Instrutor')->delete()->where("Ins_id = :id",["id" => $id]);
+
     }
 
     public function acharTipoAula($instrutorId){

@@ -4,7 +4,7 @@
 
     public function buscarPeriodo($periodo){
 
-        return DataBase::table('tb_periodo')->select()->where("Per_nome = :periodo", ["periodo" => $periodo]);
+        return DataBase::table('Tb_Periodo')->select()->where("Per_nome = :periodo", ["periodo" => $periodo]);
 
     }
 
@@ -15,13 +15,13 @@
             "Inp_periodoid" => $idPeriodo
         ];
 
-        return DataBase::table('tb_instrutorperiodo')->insert($arr);
+        return DataBase::table('Tb_InstrutorPeriodo')->insert($arr);
 
     }
 
     public function removerPeriodosInstrutor($idInstrutor){
 
-        return DataBase::table('tb_instrutorperiodo')->delete()->where("Inp_instrutorid = :idInstrutor",["idInstrutor" => $idInstrutor]);
+        return DataBase::table('Tb_InstrutorPeriodo')->delete()->where("Inp_instrutorid = :idInstrutor",["idInstrutor" => $idInstrutor]);
         
     }
 

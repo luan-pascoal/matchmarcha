@@ -6,9 +6,9 @@ class Mensagem {
 
         $colunaOculto = $remetente === 'usuario' ? 'Msg_ocultousuario' : 'Msg_ocultoinstrutor';
 
-        return DataBase::table('tb_mensagem')->raw("
+        return DataBase::table('Tb_Mensagem')->raw("
         SELECT Msg_id, Msg_texto, Msg_remetente, Msg_anexocaminho, Msg_anexotipo, Msg_datacriacao, Msg_datadelete
-            FROM tb_mensagem
+            FROM Tb_Mensagem
                 WHERE Msg_contatoid = :idContato
                     AND {$colunaOculto} IS NULL
                         ORDER BY Msg_datacriacao ASC
@@ -28,13 +28,13 @@ class Mensagem {
             "Msg_contatoid" => $idContato
         ];
 
-        return DataBase::table('tb_mensagem')->insert($arr);
+        return DataBase::table('Tb_Mensagem')->insert($arr);
 
     }
 
     protected function acharMsgPorId($msgId){
 
-        return DataBase::table('tb_mensagem')->select()->where("Msg_id = :msgId", ["msgId" => $msgId]);
+        return DataBase::table('Tb_Mensagem')->select()->where("Msg_id = :msgId", ["msgId" => $msgId]);
 
     }
 
@@ -45,7 +45,7 @@ class Mensagem {
             "Msg_dataupdate" => date("Y-m-d H:i:s")
         ];
 
-        return DataBase::table('tb_mensagem')->update($arr)->where("Msg_id = :msgId", ["msgId" => $msgId]);
+        return DataBase::table('Tb_Mensagem')->update($arr)->where("Msg_id = :msgId", ["msgId" => $msgId]);
 
     }
 
@@ -57,7 +57,7 @@ class Mensagem {
             $coluna => date("Y-m-d H:i:s")
         ];
 
-        return DataBase::table('tb_mensagem')->update($arr)->where("Msg_id = :msgId", ["msgId" => $msgId]);
+        return DataBase::table('Tb_Mensagem')->update($arr)->where("Msg_id = :msgId", ["msgId" => $msgId]);
 
     }
 
@@ -67,7 +67,7 @@ class Mensagem {
             "Msg_datadelete" => date("Y-m-d H:i:s")
         ];
 
-    return DataBase::table('tb_mensagem')->update($arr)->where("Msg_id = :msgId", ["msgId" => $msgId]);
+    return DataBase::table('Tb_Mensagem')->update($arr)->where("Msg_id = :msgId", ["msgId" => $msgId]);
 
     }
  
