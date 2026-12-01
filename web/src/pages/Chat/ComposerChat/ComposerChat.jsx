@@ -192,7 +192,7 @@ export function ComposerChat({
                 </button>
                 <button type="button" onClick={abrirSeletorImagem}>
                   <IconImage />
-                  Foto ou vídeo
+                  Foto
                 </button>
               </div>
             )}
